@@ -10,6 +10,7 @@ A multiplayer game needs to keep state synchronized for all players in near real
 One thing I struggled with during development was simulating a multiplayer experience with a single logged in user. Hearts is a 4-player game (at least the variant I'm working on). Although I could launch multiple Incognito browsers and log in as different users to a single game, that is hard to do repetitively. I approached this by:
 - adding a bool flag to indicate [test players](https://github.com/adamfoneil/CardGameSDK/blob/master/CardGame.Abstractions/Player.cs#L15). When starting a game, I [add human players, followed by the required number of test players](https://github.com/adamfoneil/CardGameSDK/blob/master/BlazorApp/Components/Ready/Page.razor#L134-L140).
 - added an option make test players automatically play their turn. This requires having an abstract method at the [GameState level](https://github.com/adamfoneil/CardGameSDK/blob/master/CardGame.Abstractions/GameState.cs#L48) where it's possible to define what "automatic" behavior is.
+- testing multiplayer events properly did require actually logging in as a second user -- there's no way to "simulate" that.
 
 ![image](https://github.com/user-attachments/assets/339dc0d7-d10b-4ab1-a308-391d0258baa1)
 
@@ -17,7 +18,13 @@ Validating the Hearts gameplay revealed a lot of off-by-one bugs as well as othe
 
 ![image](https://github.com/user-attachments/assets/5c36ac21-fd77-41e2-b9a8-b22267d14dfe)
 
+A pleasant surprise here was finding that I could use the `StateView` component embedded in a page, but also [open it as a pop up dialog](https://github.com/adamfoneil/CardGameSDK/blob/master/BlazorApp/Components/Games/Hearts/Score.razor#L68) with very little effort.
+
 ![image](https://github.com/user-attachments/assets/06da8770-6bb0-4ec6-a8fb-c61c5dd701a9)
+
+I do use logging in a few places, but it was not as helpful as adding visibility widgets.
+- I "attach" a [logger to the GameState](https://github.com/adamfoneil/CardGameSDK/blob/master/CardGame.Abstractions/GameState.cs#L9) object. Injecting wouldn't work because it would break json serialization.
+- Azure's live streaming logs is really helpful at times -- you can see live in Visual Studio (or Azure portal) what the deployed app is doing.
 
 # GitHub Commit Status
 This is sort of a tangent from this project's core mission, but one thing I wanted to provide in the deployed app was an indicator of how up-to-date the application is. If there are commits in the repo not available yet in the deployed application, I want to show that. Example:
