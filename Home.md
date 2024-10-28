@@ -10,7 +10,7 @@ A multiplayer game needs to keep state synchronized for all players in near real
 One thing I struggled with during development was simulating a multiplayer experience with a single logged in user. Hearts is a 4-player game (at least the variant I'm working on). Although I could launch multiple Incognito browsers and log in as different users to a single game, that is hard to do repetitively. I approached this by:
 - adding a bool flag to indicate [test players](https://github.com/adamfoneil/CardGameSDK/blob/master/CardGame.Abstractions/Player.cs#L15). When starting a game, I [add human players, followed by the required number of test players](https://github.com/adamfoneil/CardGameSDK/blob/master/BlazorApp/Components/Ready/Page.razor#L134-L140).
 - added an option make test players automatically play their turn. This requires having an abstract method at the [GameState level](https://github.com/adamfoneil/CardGameSDK/blob/master/CardGame.Abstractions/GameState.cs#L48) where it's possible to define what "automatic" behavior is.
-- testing multiplayer events properly did require actually logging in as a second user -- there's no way to "simulate" that.
+- testing multiplayer events properly did require actually logging in as a second user -- there's no way to simulate that.
 
 ![image](https://github.com/user-attachments/assets/339dc0d7-d10b-4ab1-a308-391d0258baa1)
 
