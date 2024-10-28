@@ -9,3 +9,11 @@ A multiplayer game needs to keep state synchronized for all players in near real
 # Debugging Experiences
 
 # GitHub Commit Status
+This is sort of a tangent from this project's core mission, but one thing I wanted to provide in the deployed app was an indicator of how up-to-date the application is. If there are commits in the repo not available yet in the deployed application, I want to show that. Example:
+
+![image](https://github.com/user-attachments/assets/4df0044a-de99-4038-88bc-dccbcc4de840)
+
+This is done with:
+- [BuildInfo](https://github.com/adamfoneil/CardGameSDK/blob/master/BlazorApp/BuildInfo.cs) class, which uses [Pekspro.BuildInformationGenerator](https://github.com/pekspro/BuildInformationGenerator) to embed the latest commit hash Id in the application.
+- A [RepoInfo](https://github.com/adamfoneil/CardGameSDK/blob/master/BlazorApp/Components/Pages/RepoInfo.razor) component which provides a UI. This uses the latest commit Id to [determine how far behind](https://github.com/adamfoneil/CardGameSDK/blob/master/BlazorApp/Components/Pages/RepoInfo.razor#L41) the app might be, and provides a link to a compare URL on GitHub so you can see the actual changes that haven't shipped yet.
+- The commit lag and compare URL are provided by a purpose-built [GitHubClient](https://github.com/adamfoneil/CardGameSDK/blob/master/BlazorApp/GitHub/GitHubClient.cs).
