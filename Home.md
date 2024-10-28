@@ -14,7 +14,7 @@ This is sort of a tangent from this project's core mission, but one thing I want
 ![image](https://github.com/user-attachments/assets/4df0044a-de99-4038-88bc-dccbcc4de840)
 
 This is done with:
-- [BuildInfo](https://github.com/adamfoneil/CardGameSDK/blob/master/BlazorApp/BuildInfo.cs) class, which uses [Pekspro.BuildInformationGenerator](https://github.com/pekspro/BuildInformationGenerator) to embed the latest commit hash Id in the application.
+- [BuildInfo](https://github.com/adamfoneil/CardGameSDK/blob/master/BlazorApp/BuildInfo.cs) class, which uses [Pekspro.BuildInformationGenerator](https://github.com/pekspro/BuildInformationGenerator) to embed the latest commit hash Id -- among other info -- in the application.
 - A [RepoInfo](https://github.com/adamfoneil/CardGameSDK/blob/master/BlazorApp/Components/Pages/RepoInfo.razor) component which provides a UI. This uses the latest commit Id to [determine how far behind](https://github.com/adamfoneil/CardGameSDK/blob/master/BlazorApp/Components/Pages/RepoInfo.razor#L41) the app might be, and provides a link to a compare URL on GitHub so you can see the actual changes that haven't shipped yet.
 - The commit lag and compare URL are provided by a purpose-built [GitHubClient](https://github.com/adamfoneil/CardGameSDK/blob/master/BlazorApp/GitHub/GitHubClient.cs).
 - To keep from spamming the GitHub API with frequent calls, I use this [CacheHelper](https://github.com/adamfoneil/CardGameSDK/blob/master/BlazorApp/Extensions/CacheHelper.cs) static class to incorporate some latency.
